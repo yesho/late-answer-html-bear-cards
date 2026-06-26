@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "迟到的答案 HTML 小熊卡片"
+  short_description: "用 HTML/CSS 模板排版并截图导出小红书知识卡片"
+  default_prompt: "请用这个 skill 把一篇概念寓言文章生成 8-12 张小红书配图。"

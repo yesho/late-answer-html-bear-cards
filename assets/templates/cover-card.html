@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{title}}</title>
+  <style>
+    :root {
+      --w: 1242px;
+      --h: 1660px;
+      --paper: #f5f4ed;
+      --ivory: #faf9f5;
+      --ink: #151515;
+      --blue: #1B365D;
+      --muted: #6f6d66;
+      --line: #dedbd0;
+      --shadow: rgba(31, 35, 39, 0.12);
+      --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      --sans: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #ddd; }
+    .xhs-card {
+      position: relative;
+      width: var(--w);
+      height: var(--h);
+      overflow: hidden;
+      padding: 72px 82px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 110% 9%, rgba(217,211,199,.75) 0 190px, transparent 191px),
+        radial-gradient(circle at 105% 98%, rgba(217,211,199,.55) 0 250px, transparent 251px),
+        var(--paper);
+      font-family: var(--serif);
+    }
+    .xhs-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .28;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,.2) 1px, transparent 1px),
+        linear-gradient(rgba(0,0,0,.025) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mix-blend-mode: multiply;
+    }
+    .topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      border-bottom: 2px solid var(--line);
+      z-index: 1;
+    }
+    .page { font: 700 34px/1 var(--serif); color: var(--blue); }
+    .brand { font: 500 32px/1 var(--serif); color: #3d3d39; }
+    .badge {
+      position: relative;
+      display: inline-flex;
+      margin-top: 38px;
+      padding: 16px 42px;
+      border-radius: 28px;
+      background: var(--blue);
+      color: white;
+      font: 700 32px/1 var(--sans);
+      z-index: 1;
+    }
+    .quote {
+      position: absolute;
+      left: 80px;
+      top: 340px;
+      color: #ded7c9;
+      font: 700 78px/1 Georgia, serif;
+    }
+    .headline {
+      position: relative;
+      margin-top: 84px;
+      max-width: 920px;
+      z-index: 1;
+      letter-spacing: 0;
+    }
+    .headline .line {
+      display: block;
+      font: 800 96px/1.08 var(--serif);
+    }
+    .headline .line.emphasis {
+      color: var(--blue);
+      font-size: 124px;
+      line-height: .98;
+      margin-top: 10px;
+    }
+    .underline {
+      width: 760px;
+      height: 20px;
+      margin-top: 16px;
+      background: linear-gradient(100deg, transparent 0 6%, var(--blue) 7% 92%, transparent 93%);
+      transform: skewX(-16deg) rotate(-1.5deg);
+      opacity: .95;
+    }
+    .visual-panel {
+      position: absolute;
+      left: 82px;
+      right: 82px;
+      bottom: 300px;
+      height: 390px;
+      border-radius: 36px;
+      background: rgba(250,249,245,.92);
+      border: 2px solid var(--line);
+      box-shadow: 0 20px 42px var(--shadow);
+      overflow: hidden;
+      z-index: 1;
+    }
+    .bear-art {
+      position: absolute;
+      left: 58px;
+      bottom: 22px;
+      width: 560px;
+      height: 330px;
+      object-fit: contain;
+    }
+    .panel-copy {
+      position: absolute;
+      right: 76px;
+      top: 92px;
+      width: 430px;
+      font-family: var(--sans);
+      text-align: left;
+    }
+    .panel-copy .muted {
+      color: #202020;
+      font: 800 42px/1.25 var(--sans);
+    }
+    .panel-copy .blue {
+      margin-top: 18px;
+      color: var(--blue);
+      font: 900 44px/1.15 var(--sans);
+    }
+    .panel-copy .small-line {
+      width: 260px;
+      height: 7px;
+      margin-top: 22px;
+      background: var(--blue);
+      transform: skewX(-16deg);
+    }
+    .footer {
+      position: absolute;
+      left: 82px;
+      bottom: 116px;
+      z-index: 1;
+      font-family: var(--serif);
+    }
+    .footer-title { color: var(--blue); font: 700 34px/1.2 var(--serif); }
+    .footer-subtitle { margin-top: 20px; color: var(--muted); font: 36px/1.2 var(--serif); }
+  </style>
+</head>
+<body>
+  <section class="xhs-card" data-page="{{page}}" data-filename="{{filename}}">
+    <div class="topbar">
+      <div class="page">{{page}}</div>
+      <div class="brand">迟到的答案</div>
+    </div>
+    <div class="badge">{{badge}}</div>
+    <div class="quote">“</div>
+    <h1 class="headline">
+      <span class="line">{{headline_1}}</span>
+      <span class="line">{{headline_2}}</span>
+      <span class="line">{{headline_3}}</span>
+      <span class="line emphasis">{{headline_4}}</span>
+      <span class="underline"></span>
+    </h1>
+    <div class="visual-panel">
+      <img class="bear-art" src="{{bear_image}}" alt="" />
+      <div class="panel-copy">
+        <div class="muted">{{panel_copy_1}}</div>
+        <div class="blue">{{panel_copy_2}}</div>
+        <div class="small-line"></div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="footer-title">{{footer_title}}</div>
+      <div class="footer-subtitle">{{footer_subtitle}}</div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{title}}</title>
+  <style>
+    :root {
+      --w: 1242px;
+      --h: 1660px;
+      --paper: #f5f4ed;
+      --ivory: #faf9f5;
+      --ink: #151515;
+      --blue: #1B365D;
+      --muted: #6f6d66;
+      --soft: #eef3f8;
+      --line: #dedbd0;
+      --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      --sans: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #ddd; }
+    .xhs-card {
+      position: relative;
+      width: var(--w);
+      height: var(--h);
+      overflow: hidden;
+      padding: 72px 82px;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--serif);
+    }
+    .xhs-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      background-image: linear-gradient(rgba(0,0,0,.03) 1px, transparent 1px);
+      background-size: 100% 38px;
+    }
+    .topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      border-bottom: 2px solid var(--line);
+      z-index: 1;
+    }
+    .page { font: 700 34px/1 var(--serif); color: var(--blue); }
+    .brand { font: 500 32px/1 var(--serif); color: #3d3d39; }
+    .eyebrow {
+      margin-top: 70px;
+      color: var(--muted);
+      font: 700 24px/1 var(--sans);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .title-row {
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      margin-top: 28px;
+    }
+    .bar {
+      flex: 0 0 8px;
+      width: 8px;
+      height: 86px;
+      border-radius: 6px;
+      background: var(--blue);
+      margin-top: 8px;
+    }
+    h1 {
+      margin: 0;
+      font: 700 70px/1.13 var(--serif);
+      letter-spacing: 0;
+    }
+    .body-copy {
+      position: relative;
+      z-index: 1;
+      margin-top: 62px;
+      width: 930px;
+      color: #44423d;
+      font: 42px/1.58 var(--serif);
+      white-space: pre-line;
+    }
+    .visual-panel {
+      position: absolute;
+      left: 82px;
+      right: 82px;
+      top: 800px;
+      height: 430px;
+      border-radius: 34px;
+      background: rgba(250,249,245,.90);
+      border: 2px solid var(--line);
+      overflow: hidden;
+      z-index: 1;
+    }
+    .bear-art {
+      position: absolute;
+      left: 52px;
+      bottom: 26px;
+      width: 520px;
+      height: 360px;
+      object-fit: contain;
+    }
+    .panel-note {
+      position: absolute;
+      right: 70px;
+      top: 86px;
+      width: 430px;
+      color: var(--blue);
+      font: 700 40px/1.35 var(--serif);
+      white-space: pre-line;
+    }
+    .diagram {
+      margin-top: 28px;
+      height: 5px;
+      width: 300px;
+      background: var(--blue);
+    }
+    .bottom-callout {
+      position: absolute;
+      left: 118px;
+      right: 118px;
+      bottom: 146px;
+      min-height: 132px;
+      padding: 34px 42px;
+      border-radius: 24px;
+      background: var(--soft);
+      border: 2px solid #dbe7f3;
+      color: var(--blue);
+      font: 42px/1.45 var(--serif);
+      white-space: pre-line;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <section class="xhs-card" data-page="{{page}}" data-filename="{{filename}}">
+    <div class="topbar">
+      <div class="page">{{page}}</div>
+      <div class="brand">迟到的答案</div>
+    </div>
+    <div class="eyebrow">{{eyebrow}}</div>
+    <div class="title-row">
+      <div class="bar"></div>
+      <h1>{{title}}</h1>
+    </div>
+    <div class="body-copy">{{body}}</div>
+    <div class="visual-panel">
+      <img class="bear-art" src="{{bear_image}}" alt="" />
+      <div class="panel-note">{{panel_note}}<div class="diagram"></div></div>
+    </div>
+    <div class="bottom-callout">{{bottom_callout}}</div>
+  </section>
+</body>
+</html>
